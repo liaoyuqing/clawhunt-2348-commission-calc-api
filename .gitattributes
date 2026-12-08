@@ -1,0 +1,12 @@
+# Windows PowerShell 脚本必须以 UTF-8 with BOM + CRLF 保存：
+# Windows PowerShell 5.1 对无 BOM 文件按系统 ANSI 代码页解析，中文文案会破坏字符串终止符
+# (The string is missing the terminator). BOM 是文件内容的一部分；-text 保证 BOM 与 CRLF
+# 都不被 Git 归一化，git clone 与 codeload tar 包拿到的字节完全一致。
+*.ps1 -text
+
+# shell 脚本保持 LF，避免 Windows checkout 后 shebang 失效。
+*.sh text eol=lf
+
+# 证据与日志按二进制处理，避免换行归一化改动实测输出。
+*.log -text
+*.json -text
