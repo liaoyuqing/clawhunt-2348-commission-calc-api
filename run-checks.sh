@@ -52,4 +52,7 @@ COMMISSION_DATABASE_URL="$COMMISSION_TEST_DATABASE_URL" "$PY" -m pytest -v | tee
 echo "== 5/5 生成验收状态表 =="
 COMMISSION_DATABASE_URL="$COMMISSION_TEST_DATABASE_URL" "$PY" tools/ac_states.py | tee docs/checks/ac-states.log
 
+echo "== 6/6 脱敏日志中的本机路径 =="
+"$PY" tools/sanitize_logs.py docs/checks/pytest.log docs/checks/ac-states.log
+
 echo "全部通过。"

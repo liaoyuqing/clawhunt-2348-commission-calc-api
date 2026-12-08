@@ -48,6 +48,9 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "== 5/5 生成验收状态表 =="
 & $py tools\ac_states.py 2>&1 | Tee-Object -FilePath (Join-Path $PSScriptRoot "docs\checks\ac-states.log")
+
+Write-Host "== 6/6 脱敏日志中的本机路径 =="
+& $py tools\sanitize_logs.py docs\checks\pytest.log docs\checks\ac-states.log
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "全部通过。"
