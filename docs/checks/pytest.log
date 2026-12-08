@@ -1,0 +1,26 @@
+E:\AI接单\Clawhunt\delivery\work\2348\clawhunt-2348-commission-calc-api\.venv\Lib\site-packages\pytest_asyncio\plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: E:\AI接单\Clawhunt\delivery\work\2348\clawhunt-2348-commission-calc-api
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-0.25.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 23 items
+
+tests\test_ac1_no_write.py ...                                           [ 13%]
+tests\test_ac2_draft_forbidden.py ....                                   [ 30%]
+tests\test_ac3_readme_samples.py ...                                     [ 43%]
+tests\test_rate_limit.py ..                                              [ 52%]
+tests\test_validation_and_edges.py ...........                           [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  E:\AI接单\Clawhunt\delivery\work\2348\clawhunt-2348-commission-calc-api\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 23 passed, 1 warning in 114.21s (0:01:54) ==================

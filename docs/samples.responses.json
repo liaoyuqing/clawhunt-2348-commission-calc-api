@@ -1,0 +1,877 @@
+[
+  {
+    "id": 1,
+    "title": "线索来源命中专属规则（referral）",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-15",
+      "deal_type": "new_sign",
+      "membership_level": "gold",
+      "space_type": "office",
+      "lease_months": 12,
+      "lead_source": "referral",
+      "discount_bp": 500,
+      "payment_cents": 1000000,
+      "excluded_cents": 100000,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 0,
+      "assist_count": 1
+    },
+    "status": 200,
+    "response": {
+      "request_id": "b3d51534-4c77-40a3-b9d5-f2fac3481a31",
+      "simulated_at": "2026-12-08T01:49:57.887807Z",
+      "actor": {
+        "user_id": "sales-rep-001",
+        "roles": [
+          "sales_rep"
+        ],
+        "org_id": "11111111-1111-4111-8111-111111111111",
+        "site_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "version": {
+        "id": "456142b1-2820-4f05-95a4-dc990b707ce7",
+        "name": "2026 上半年生效版",
+        "status": "active",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "selected_by": "signed_date"
+      },
+      "matched_rule": {
+        "id": "2c1ca2b0-c452-41be-a620-f53ad8addc3f",
+        "priority": 5,
+        "seq": 1,
+        "deal_type": "new_sign",
+        "membership_level": "gold",
+        "space_type": "office",
+        "lease_months_min": 1,
+        "lease_months_max": 36,
+        "lead_source": "referral",
+        "basis": "payment_net",
+        "rate_bp": 1000,
+        "fixed_amount_cents": 0,
+        "tier_mode": "none",
+        "cap_cents": null,
+        "min_cents": null
+      },
+      "tier": null,
+      "basis": {
+        "payment_cents": 1000000,
+        "excluded_cents": 100000,
+        "contract_accrued_cents": 0,
+        "cumulative_before_cents": 0,
+        "discount_bp": 500,
+        "base_cents": 900000,
+        "discounted_cents": 855000
+      },
+      "commission": {
+        "gross_cents": 85500,
+        "cap_cents": null,
+        "min_cents": null,
+        "cap_applied": false,
+        "min_applied": false
+      },
+      "allocations": [
+        {
+          "role": "principal",
+          "user_id": null,
+          "share_bp": 9000,
+          "amount_cents": 76950
+        },
+        {
+          "role": "assist",
+          "user_id": null,
+          "share_bp": 500,
+          "amount_cents": 4275
+        },
+        {
+          "role": "platform",
+          "user_id": null,
+          "share_bp": 500,
+          "amount_cents": 4275
+        }
+      ],
+      "total_cents": 81225,
+      "trace": [
+        {
+          "step": 1,
+          "code": "basis",
+          "title": "计提基数",
+          "detail": "收款 1000000 分 - 不计提金额 100000 分 = 900000 分",
+          "amount_cents": 900000,
+          "running_cents": 900000
+        },
+        {
+          "step": 2,
+          "code": "discount",
+          "title": "折扣",
+          "detail": "折扣 500 bp（万分之 500）→ 基数乘以 9500/10000 = 855000 分",
+          "amount_cents": 855000,
+          "running_cents": 855000
+        },
+        {
+          "step": 3,
+          "code": "rate",
+          "title": "费率",
+          "detail": "规则行费率 1000 bp",
+          "amount_cents": 1000,
+          "running_cents": 855000
+        },
+        {
+          "step": 4,
+          "code": "gross",
+          "title": "毛提成",
+          "detail": "855000 分 × 1000/10000 = 85500 分 = 85500 分",
+          "amount_cents": 85500,
+          "running_cents": 85500
+        },
+        {
+          "step": 5,
+          "code": "contract_cap",
+          "title": "合同封顶",
+          "detail": "该规则未配置合同封顶，按合同已计提 0 分不额外截断",
+          "amount_cents": 85500,
+          "running_cents": 85500
+        },
+        {
+          "step": 6,
+          "code": "limit",
+          "title": "上下限",
+          "detail": "该规则未配置下限与上限，金额不做修正",
+          "amount_cents": 85500,
+          "running_cents": 85500
+        },
+        {
+          "step": 7,
+          "code": "alloc_principal",
+          "title": "主业务员份额",
+          "detail": "主业务员分得 76950 分",
+          "amount_cents": 76950,
+          "running_cents": 76950
+        },
+        {
+          "step": 8,
+          "code": "alloc_assist",
+          "title": "协助池",
+          "detail": "协助池 4275 分，按 assist_count=1 平分：assist_1=4275 分",
+          "amount_cents": 4275,
+          "running_cents": 81225
+        },
+        {
+          "step": 9,
+          "code": "alloc_other",
+          "title": "非人员份额",
+          "detail": "非人员份额 platform 500 bp → 4275 分（平台留存，不计入人员合计）",
+          "amount_cents": 4275,
+          "running_cents": 81225
+        },
+        {
+          "step": 10,
+          "code": "total",
+          "title": "合计",
+          "detail": "分给人员的提成合计 81225 分（毛提成 85500 分）",
+          "amount_cents": 81225,
+          "running_cents": 81225
+        }
+      ],
+      "explanation": "命中版本《2026 上半年生效版》（active，生效日 2026-01-01），选择方式 signed_date。命中规则行（优先级 5，序 1）：成交类型 new_sign / 会员等级 gold / 空间类型 office / 租期 1~36 月 / 线索来源 referral。计提基数 = 收款 1000000 分 - 不计提 100000 分 = 900000 分；折扣 500 bp 后 = 855000 分。费率 1000 bp。分配：主业务员 76950 分，协助业务员1 4275 分，平台留存 4275 分；本笔合计 81225 分。"
+    }
+  },
+  {
+    "id": 2,
+    "title": "通用规则 + 两名协助业务员平分协助池",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-20",
+      "deal_type": "new_sign",
+      "membership_level": "gold",
+      "space_type": "office",
+      "lease_months": 24,
+      "lead_source": "online",
+      "discount_bp": 1000,
+      "payment_cents": 2000000,
+      "excluded_cents": 200000,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 0,
+      "assist_count": 2
+    },
+    "status": 200,
+    "response": {
+      "request_id": "a0937840-9ee2-49a1-b2c4-85b6848881f6",
+      "simulated_at": "2026-12-08T01:49:58.167630Z",
+      "actor": {
+        "user_id": "sales-rep-001",
+        "roles": [
+          "sales_rep"
+        ],
+        "org_id": "11111111-1111-4111-8111-111111111111",
+        "site_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "version": {
+        "id": "456142b1-2820-4f05-95a4-dc990b707ce7",
+        "name": "2026 上半年生效版",
+        "status": "active",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "selected_by": "signed_date"
+      },
+      "matched_rule": {
+        "id": "09a85ce9-e674-4f97-8ca5-bcae4dd800e4",
+        "priority": 10,
+        "seq": 1,
+        "deal_type": "new_sign",
+        "membership_level": "gold",
+        "space_type": "office",
+        "lease_months_min": 1,
+        "lease_months_max": 36,
+        "lead_source": null,
+        "basis": "payment_net",
+        "rate_bp": 800,
+        "fixed_amount_cents": 0,
+        "tier_mode": "none",
+        "cap_cents": null,
+        "min_cents": null
+      },
+      "tier": null,
+      "basis": {
+        "payment_cents": 2000000,
+        "excluded_cents": 200000,
+        "contract_accrued_cents": 0,
+        "cumulative_before_cents": 0,
+        "discount_bp": 1000,
+        "base_cents": 1800000,
+        "discounted_cents": 1620000
+      },
+      "commission": {
+        "gross_cents": 129600,
+        "cap_cents": null,
+        "min_cents": null,
+        "cap_applied": false,
+        "min_applied": false
+      },
+      "allocations": [
+        {
+          "role": "principal",
+          "user_id": null,
+          "share_bp": 7000,
+          "amount_cents": 90720
+        },
+        {
+          "role": "assist",
+          "user_id": null,
+          "share_bp": 2000,
+          "amount_cents": 12960
+        },
+        {
+          "role": "assist",
+          "user_id": null,
+          "share_bp": 2000,
+          "amount_cents": 12960
+        },
+        {
+          "role": "platform",
+          "user_id": null,
+          "share_bp": 1000,
+          "amount_cents": 12960
+        }
+      ],
+      "total_cents": 116640,
+      "trace": [
+        {
+          "step": 1,
+          "code": "basis",
+          "title": "计提基数",
+          "detail": "收款 2000000 分 - 不计提金额 200000 分 = 1800000 分",
+          "amount_cents": 1800000,
+          "running_cents": 1800000
+        },
+        {
+          "step": 2,
+          "code": "discount",
+          "title": "折扣",
+          "detail": "折扣 1000 bp（万分之 1000）→ 基数乘以 9000/10000 = 1620000 分",
+          "amount_cents": 1620000,
+          "running_cents": 1620000
+        },
+        {
+          "step": 3,
+          "code": "rate",
+          "title": "费率",
+          "detail": "规则行费率 800 bp",
+          "amount_cents": 800,
+          "running_cents": 1620000
+        },
+        {
+          "step": 4,
+          "code": "gross",
+          "title": "毛提成",
+          "detail": "1620000 分 × 800/10000 = 129600 分 = 129600 分",
+          "amount_cents": 129600,
+          "running_cents": 129600
+        },
+        {
+          "step": 5,
+          "code": "contract_cap",
+          "title": "合同封顶",
+          "detail": "该规则未配置合同封顶，按合同已计提 0 分不额外截断",
+          "amount_cents": 129600,
+          "running_cents": 129600
+        },
+        {
+          "step": 6,
+          "code": "limit",
+          "title": "上下限",
+          "detail": "该规则未配置下限与上限，金额不做修正",
+          "amount_cents": 129600,
+          "running_cents": 129600
+        },
+        {
+          "step": 7,
+          "code": "alloc_principal",
+          "title": "主业务员份额",
+          "detail": "主业务员分得 90720 分",
+          "amount_cents": 90720,
+          "running_cents": 90720
+        },
+        {
+          "step": 8,
+          "code": "alloc_assist",
+          "title": "协助池",
+          "detail": "协助池 25920 分，按 assist_count=2 平分：assist_1=12960 分，assist_2=12960 分",
+          "amount_cents": 25920,
+          "running_cents": 116640
+        },
+        {
+          "step": 9,
+          "code": "alloc_other",
+          "title": "非人员份额",
+          "detail": "非人员份额 platform 1000 bp → 12960 分（平台留存，不计入人员合计）",
+          "amount_cents": 12960,
+          "running_cents": 116640
+        },
+        {
+          "step": 10,
+          "code": "total",
+          "title": "合计",
+          "detail": "分给人员的提成合计 116640 分（毛提成 129600 分）",
+          "amount_cents": 116640,
+          "running_cents": 116640
+        }
+      ],
+      "explanation": "命中版本《2026 上半年生效版》（active，生效日 2026-01-01），选择方式 signed_date。命中规则行（优先级 10，序 1）：成交类型 new_sign / 会员等级 gold / 空间类型 office / 租期 1~36 月 / 线索来源 不限。计提基数 = 收款 2000000 分 - 不计提 200000 分 = 1800000 分；折扣 1000 bp 后 = 1620000 分。费率 800 bp。分配：主业务员 90720 分，协助业务员1 12960 分，协助业务员2 12960 分，平台留存 12960 分；本笔合计 116640 分。"
+    }
+  },
+  {
+    "id": 3,
+    "title": "阶梯费率（累计已计提落第二档）+ 固定金额 + 无协助人",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-25",
+      "deal_type": "renewal",
+      "membership_level": "silver",
+      "space_type": "office",
+      "lease_months": 12,
+      "lead_source": "online",
+      "discount_bp": 0,
+      "payment_cents": 5000000,
+      "excluded_cents": 0,
+      "cumulative_before_cents": 20000000,
+      "contract_accrued_cents": 0,
+      "assist_count": 0
+    },
+    "status": 200,
+    "response": {
+      "request_id": "ef277d22-6f98-44d0-9a7f-d163673fd7f6",
+      "simulated_at": "2026-12-08T01:49:58.463520Z",
+      "actor": {
+        "user_id": "sales-rep-001",
+        "roles": [
+          "sales_rep"
+        ],
+        "org_id": "11111111-1111-4111-8111-111111111111",
+        "site_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "version": {
+        "id": "456142b1-2820-4f05-95a4-dc990b707ce7",
+        "name": "2026 上半年生效版",
+        "status": "active",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "selected_by": "signed_date"
+      },
+      "matched_rule": {
+        "id": "b4b97ee3-2c47-4624-84bd-d49bd6d25b1d",
+        "priority": 20,
+        "seq": 1,
+        "deal_type": "renewal",
+        "membership_level": "silver",
+        "space_type": "office",
+        "lease_months_min": 1,
+        "lease_months_max": 36,
+        "lead_source": null,
+        "basis": "payment_net",
+        "rate_bp": 500,
+        "fixed_amount_cents": 1000,
+        "tier_mode": "cumulative",
+        "cap_cents": null,
+        "min_cents": null
+      },
+      "tier": {
+        "id": "8809df96-21f8-43a2-b448-936034e887f9",
+        "seq": 2,
+        "cumulative_from_cents": 10000000,
+        "cumulative_to_cents": 50000000,
+        "rate_bp": 500
+      },
+      "basis": {
+        "payment_cents": 5000000,
+        "excluded_cents": 0,
+        "contract_accrued_cents": 0,
+        "cumulative_before_cents": 20000000,
+        "discount_bp": 0,
+        "base_cents": 5000000,
+        "discounted_cents": 5000000
+      },
+      "commission": {
+        "gross_cents": 251000,
+        "cap_cents": null,
+        "min_cents": null,
+        "cap_applied": false,
+        "min_applied": false
+      },
+      "allocations": [
+        {
+          "role": "principal",
+          "user_id": null,
+          "share_bp": 9000,
+          "amount_cents": 225900
+        },
+        {
+          "role": "platform",
+          "user_id": null,
+          "share_bp": 1000,
+          "amount_cents": 25100
+        }
+      ],
+      "total_cents": 225900,
+      "trace": [
+        {
+          "step": 1,
+          "code": "basis",
+          "title": "计提基数",
+          "detail": "收款 5000000 分 - 不计提金额 0 分 = 5000000 分",
+          "amount_cents": 5000000,
+          "running_cents": 5000000
+        },
+        {
+          "step": 2,
+          "code": "discount",
+          "title": "折扣",
+          "detail": "折扣 0 bp（万分之 0）→ 基数乘以 10000/10000 = 5000000 分",
+          "amount_cents": 5000000,
+          "running_cents": 5000000
+        },
+        {
+          "step": 3,
+          "code": "rate",
+          "title": "阶梯费率",
+          "detail": "累计已计提 20000000 分落在阶梯 [10000000, 50000000) 分 → 费率 500 bp",
+          "amount_cents": 500,
+          "running_cents": 5000000
+        },
+        {
+          "step": 4,
+          "code": "gross",
+          "title": "毛提成",
+          "detail": "5000000 分 × 500/10000 = 250000 分，加固定金额 1000 分 = 251000 分",
+          "amount_cents": 251000,
+          "running_cents": 251000
+        },
+        {
+          "step": 5,
+          "code": "contract_cap",
+          "title": "合同封顶",
+          "detail": "该规则未配置合同封顶，按合同已计提 0 分不额外截断",
+          "amount_cents": 251000,
+          "running_cents": 251000
+        },
+        {
+          "step": 6,
+          "code": "limit",
+          "title": "上下限",
+          "detail": "该规则未配置下限与上限，金额不做修正",
+          "amount_cents": 251000,
+          "running_cents": 251000
+        },
+        {
+          "step": 7,
+          "code": "alloc_assist",
+          "title": "协助池",
+          "detail": "协助池份额 75300 分；本次 assist_count=0，协助池全额归主业务员",
+          "amount_cents": 75300,
+          "running_cents": 225900
+        },
+        {
+          "step": 8,
+          "code": "alloc_principal",
+          "title": "主业务员份额",
+          "detail": "主业务员分得 225900 分",
+          "amount_cents": 225900,
+          "running_cents": 225900
+        },
+        {
+          "step": 9,
+          "code": "alloc_other",
+          "title": "非人员份额",
+          "detail": "非人员份额 platform 1000 bp → 25100 分（平台留存，不计入人员合计）",
+          "amount_cents": 25100,
+          "running_cents": 225900
+        },
+        {
+          "step": 10,
+          "code": "total",
+          "title": "合计",
+          "detail": "分给人员的提成合计 225900 分（毛提成 251000 分）",
+          "amount_cents": 225900,
+          "running_cents": 225900
+        }
+      ],
+      "explanation": "命中版本《2026 上半年生效版》（active，生效日 2026-01-01），选择方式 signed_date。命中规则行（优先级 20，序 1）：成交类型 renewal / 会员等级 silver / 空间类型 office / 租期 1~36 月 / 线索来源 不限。计提基数 = 收款 5000000 分 - 不计提 0 分 = 5000000 分；折扣 0 bp 后 = 5000000 分。阶梯费率：累计已计提 20000000 分落在 [10000000, 50000000) 分，费率 500 bp。分配：主业务员 225900 分，平台留存 25100 分；本笔合计 225900 分。"
+    }
+  },
+  {
+    "id": 4,
+    "title": "合同封顶截断（下限未触发、上限未触发）",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-28",
+      "deal_type": "expansion",
+      "membership_level": "bronze",
+      "space_type": "meeting",
+      "lease_months": 6,
+      "lead_source": "online",
+      "discount_bp": 0,
+      "payment_cents": 10000000,
+      "excluded_cents": 0,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 70000,
+      "assist_count": 1
+    },
+    "status": 200,
+    "response": {
+      "request_id": "8100f753-f4ea-46dd-b8ad-6250c021e7c9",
+      "simulated_at": "2026-12-08T01:49:58.723563Z",
+      "actor": {
+        "user_id": "sales-rep-001",
+        "roles": [
+          "sales_rep"
+        ],
+        "org_id": "11111111-1111-4111-8111-111111111111",
+        "site_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "version": {
+        "id": "456142b1-2820-4f05-95a4-dc990b707ce7",
+        "name": "2026 上半年生效版",
+        "status": "active",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "selected_by": "signed_date"
+      },
+      "matched_rule": {
+        "id": "07afb782-d044-494f-b272-d9c71e7c1b21",
+        "priority": 30,
+        "seq": 1,
+        "deal_type": "expansion",
+        "membership_level": "bronze",
+        "space_type": "meeting",
+        "lease_months_min": 1,
+        "lease_months_max": 24,
+        "lead_source": null,
+        "basis": "payment_net",
+        "rate_bp": 1000,
+        "fixed_amount_cents": 0,
+        "tier_mode": "none",
+        "cap_cents": 50000,
+        "min_cents": 5000
+      },
+      "tier": null,
+      "basis": {
+        "payment_cents": 10000000,
+        "excluded_cents": 0,
+        "contract_accrued_cents": 70000,
+        "cumulative_before_cents": 0,
+        "discount_bp": 0,
+        "base_cents": 10000000,
+        "discounted_cents": 10000000
+      },
+      "commission": {
+        "gross_cents": 10000,
+        "cap_cents": 50000,
+        "min_cents": 5000,
+        "cap_applied": false,
+        "min_applied": false
+      },
+      "allocations": [
+        {
+          "role": "principal",
+          "user_id": null,
+          "share_bp": 8000,
+          "amount_cents": 8000
+        },
+        {
+          "role": "assist",
+          "user_id": null,
+          "share_bp": 1000,
+          "amount_cents": 1000
+        },
+        {
+          "role": "platform",
+          "user_id": null,
+          "share_bp": 1000,
+          "amount_cents": 1000
+        }
+      ],
+      "total_cents": 9000,
+      "trace": [
+        {
+          "step": 1,
+          "code": "basis",
+          "title": "计提基数",
+          "detail": "收款 10000000 分 - 不计提金额 0 分 = 10000000 分",
+          "amount_cents": 10000000,
+          "running_cents": 10000000
+        },
+        {
+          "step": 2,
+          "code": "discount",
+          "title": "折扣",
+          "detail": "折扣 0 bp（万分之 0）→ 基数乘以 10000/10000 = 10000000 分",
+          "amount_cents": 10000000,
+          "running_cents": 10000000
+        },
+        {
+          "step": 3,
+          "code": "rate",
+          "title": "费率",
+          "detail": "规则行费率 1000 bp",
+          "amount_cents": 1000,
+          "running_cents": 10000000
+        },
+        {
+          "step": 4,
+          "code": "gross",
+          "title": "毛提成",
+          "detail": "10000000 分 × 1000/10000 = 1000000 分 = 1000000 分",
+          "amount_cents": 1000000,
+          "running_cents": 1000000
+        },
+        {
+          "step": 5,
+          "code": "contract_cap",
+          "title": "合同封顶",
+          "detail": "合同封顶 80000 分，已计提 70000 分，剩余额度 10000 分 < 毛提成 1000000 分 → 截断为 10000 分",
+          "amount_cents": 10000,
+          "running_cents": 10000
+        },
+        {
+          "step": 6,
+          "code": "alloc_principal",
+          "title": "主业务员份额",
+          "detail": "主业务员分得 8000 分",
+          "amount_cents": 8000,
+          "running_cents": 8000
+        },
+        {
+          "step": 7,
+          "code": "alloc_assist",
+          "title": "协助池",
+          "detail": "协助池 1000 分，按 assist_count=1 平分：assist_1=1000 分",
+          "amount_cents": 1000,
+          "running_cents": 9000
+        },
+        {
+          "step": 8,
+          "code": "alloc_other",
+          "title": "非人员份额",
+          "detail": "非人员份额 platform 1000 bp → 1000 分（平台留存，不计入人员合计）",
+          "amount_cents": 1000,
+          "running_cents": 9000
+        },
+        {
+          "step": 9,
+          "code": "total",
+          "title": "合计",
+          "detail": "分给人员的提成合计 9000 分（毛提成 10000 分）",
+          "amount_cents": 9000,
+          "running_cents": 9000
+        }
+      ],
+      "explanation": "命中版本《2026 上半年生效版》（active，生效日 2026-01-01），选择方式 signed_date。命中规则行（优先级 30，序 1）：成交类型 expansion / 会员等级 bronze / 空间类型 meeting / 租期 1~24 月 / 线索来源 不限。计提基数 = 收款 10000000 分 - 不计提 0 分 = 10000000 分；折扣 0 bp 后 = 10000000 分。费率 1000 bp。分配：主业务员 8000 分，协助业务员1 1000 分，平台留存 1000 分；本笔合计 9000 分。"
+    }
+  },
+  {
+    "id": 5,
+    "title": "规则编辑者试算草稿版本（草稿规则行费率 2000bp）",
+    "role": "rule_editor",
+    "request": {
+      "signed_date": "2026-06-30",
+      "deal_type": "new_sign",
+      "membership_level": "gold",
+      "space_type": "office",
+      "lease_months": 12,
+      "lead_source": "referral",
+      "discount_bp": 0,
+      "payment_cents": 1000000,
+      "excluded_cents": 0,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 0,
+      "assist_count": 0,
+      "draft_version_id": "e968a206-8e2c-4be6-b0f5-d4efb4fe9279"
+    },
+    "status": 200,
+    "response": {
+      "request_id": "7d44ba32-1bd2-4497-91b6-3d65db4d5aeb",
+      "simulated_at": "2026-12-08T01:49:59.005031Z",
+      "actor": {
+        "user_id": "rule-editor-001",
+        "roles": [
+          "rule_editor"
+        ],
+        "org_id": "11111111-1111-4111-8111-111111111111",
+        "site_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "version": {
+        "id": "e968a206-8e2c-4be6-b0f5-d4efb4fe9279",
+        "name": "2026 下半年草稿版",
+        "status": "draft",
+        "effective_from": "2026-07-01",
+        "effective_to": null,
+        "selected_by": "draft_version_id"
+      },
+      "matched_rule": {
+        "id": "30931187-7ac9-4954-95ad-2aabba209c20",
+        "priority": 10,
+        "seq": 1,
+        "deal_type": "new_sign",
+        "membership_level": "gold",
+        "space_type": "office",
+        "lease_months_min": 1,
+        "lease_months_max": 36,
+        "lead_source": null,
+        "basis": "payment_net",
+        "rate_bp": 2000,
+        "fixed_amount_cents": 0,
+        "tier_mode": "none",
+        "cap_cents": null,
+        "min_cents": null
+      },
+      "tier": null,
+      "basis": {
+        "payment_cents": 1000000,
+        "excluded_cents": 0,
+        "contract_accrued_cents": 0,
+        "cumulative_before_cents": 0,
+        "discount_bp": 0,
+        "base_cents": 1000000,
+        "discounted_cents": 1000000
+      },
+      "commission": {
+        "gross_cents": 200000,
+        "cap_cents": null,
+        "min_cents": null,
+        "cap_applied": false,
+        "min_applied": false
+      },
+      "allocations": [
+        {
+          "role": "principal",
+          "user_id": null,
+          "share_bp": 10000,
+          "amount_cents": 200000
+        },
+        {
+          "role": "platform",
+          "user_id": null,
+          "share_bp": 0,
+          "amount_cents": 0
+        }
+      ],
+      "total_cents": 200000,
+      "trace": [
+        {
+          "step": 1,
+          "code": "basis",
+          "title": "计提基数",
+          "detail": "收款 1000000 分 - 不计提金额 0 分 = 1000000 分",
+          "amount_cents": 1000000,
+          "running_cents": 1000000
+        },
+        {
+          "step": 2,
+          "code": "discount",
+          "title": "折扣",
+          "detail": "折扣 0 bp（万分之 0）→ 基数乘以 10000/10000 = 1000000 分",
+          "amount_cents": 1000000,
+          "running_cents": 1000000
+        },
+        {
+          "step": 3,
+          "code": "rate",
+          "title": "费率",
+          "detail": "规则行费率 2000 bp",
+          "amount_cents": 2000,
+          "running_cents": 1000000
+        },
+        {
+          "step": 4,
+          "code": "gross",
+          "title": "毛提成",
+          "detail": "1000000 分 × 2000/10000 = 200000 分 = 200000 分",
+          "amount_cents": 200000,
+          "running_cents": 200000
+        },
+        {
+          "step": 5,
+          "code": "contract_cap",
+          "title": "合同封顶",
+          "detail": "该规则未配置合同封顶，按合同已计提 0 分不额外截断",
+          "amount_cents": 200000,
+          "running_cents": 200000
+        },
+        {
+          "step": 6,
+          "code": "limit",
+          "title": "上下限",
+          "detail": "该规则未配置下限与上限，金额不做修正",
+          "amount_cents": 200000,
+          "running_cents": 200000
+        },
+        {
+          "step": 7,
+          "code": "alloc_principal",
+          "title": "主业务员份额",
+          "detail": "主业务员分得 200000 分",
+          "amount_cents": 200000,
+          "running_cents": 200000
+        },
+        {
+          "step": 8,
+          "code": "alloc_other",
+          "title": "非人员份额",
+          "detail": "非人员份额 platform 0 bp → 0 分（平台留存，不计入人员合计）",
+          "amount_cents": 0,
+          "running_cents": 200000
+        },
+        {
+          "step": 9,
+          "code": "total",
+          "title": "合计",
+          "detail": "分给人员的提成合计 200000 分（毛提成 200000 分）",
+          "amount_cents": 200000,
+          "running_cents": 200000
+        }
+      ],
+      "explanation": "命中版本《2026 下半年草稿版》（draft，生效日 2026-07-01），选择方式 draft_version_id。命中规则行（优先级 10，序 1）：成交类型 new_sign / 会员等级 gold / 空间类型 office / 租期 1~36 月 / 线索来源 不限。计提基数 = 收款 1000000 分 - 不计提 0 分 = 1000000 分；折扣 0 bp 后 = 1000000 分。费率 2000 bp。分配：主业务员 200000 分，平台留存 0 分；本笔合计 200000 分。"
+    }
+  }
+]

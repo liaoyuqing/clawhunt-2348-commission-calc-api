@@ -1,0 +1,31 @@
+AC | 状态项 | 期望值 | 实测值 | 状态 | 证据文件
+------------------------------------------------------------------------------------------------------------------------
+AC1 | 连续调用 100 次全部成功      | 200 x 100 | 200 x 100 | PASS | docs/checks/pytest.log
+AC1 | comm_calc_record 行数 | 0 | 0 | PASS | docs/checks/ac-states.log
+AC1 | 试算不产生任何记录           | 0 行 | 0 行 | PASS | docs/checks/ac-states.log
+AC2 | 业务员试算草稿版本 HTTP 状态   | 403 | 403 | PASS | docs/checks/pytest.log
+AC2 | 业务员试算草稿版本错误码        | DRAFT_VERSION_FORBIDDEN | DRAFT_VERSION_FORBIDDEN | PASS | docs/checks/ac-states.log
+AC2 | 业务员试算已生效版本（反向对照）    | 200 | 200 | PASS | docs/checks/pytest.log
+AC2 | 规则编辑者试算草稿版本（反向对照）   | 200 | 200 | PASS | docs/checks/pytest.log
+AC3 | 样例 1 命中费率(bp)       | 1000 | 1000 | PASS | README.md 第 4 节
+AC3 | 样例 1 毛提成(分)         | 85500 | 85500 | PASS | README.md 第 4 节
+AC3 | 样例 1 人员合计(分)        | 81225 | 81225 | PASS | README.md 第 4 节
+AC3 | 样例 1 每人金额           | [["principal", 76950], ["assist", 4275], ["platform", 4275]] | [["principal", 76950], ["assist", 4275], ["platform", 4275]] | PASS | README.md 第 4 节
+AC3 | 样例 2 命中费率(bp)       | 800 | 800 | PASS | README.md 第 4 节
+AC3 | 样例 2 毛提成(分)         | 129600 | 129600 | PASS | README.md 第 4 节
+AC3 | 样例 2 人员合计(分)        | 116640 | 116640 | PASS | README.md 第 4 节
+AC3 | 样例 2 每人金额           | [["principal", 90720], ["assist", 12960], ["assist", 12960], ["platform", 12960]] | [["principal", 90720], ["assist", 12960], ["assist", 12960], ["platform", 12960]] | PASS | README.md 第 4 节
+AC3 | 样例 3 命中费率(bp)       | 500 | 500 | PASS | README.md 第 4 节
+AC3 | 样例 3 毛提成(分)         | 251000 | 251000 | PASS | README.md 第 4 节
+AC3 | 样例 3 人员合计(分)        | 225900 | 225900 | PASS | README.md 第 4 节
+AC3 | 样例 3 每人金额           | [["principal", 225900], ["platform", 25100]] | [["principal", 225900], ["platform", 25100]] | PASS | README.md 第 4 节
+AC3 | 样例 4 命中费率(bp)       | 1000 | 1000 | PASS | README.md 第 4 节
+AC3 | 样例 4 毛提成(分)         | 10000 | 10000 | PASS | README.md 第 4 节
+AC3 | 样例 4 人员合计(分)        | 9000 | 9000 | PASS | README.md 第 4 节
+AC3 | 样例 4 每人金额           | [["principal", 8000], ["assist", 1000], ["platform", 1000]] | [["principal", 8000], ["assist", 1000], ["platform", 1000]] | PASS | README.md 第 4 节
+AC3 | 样例 5 命中费率(bp)       | 2000 | 2000 | PASS | README.md 第 4 节
+AC3 | 样例 5 毛提成(分)         | 200000 | 200000 | PASS | README.md 第 4 节
+AC3 | 样例 5 人员合计(分)        | 200000 | 200000 | PASS | README.md 第 4 节
+AC3 | 样例 5 每人金额           | [["principal", 200000], ["platform", 0]] | [["principal", 200000], ["platform", 0]] | PASS | README.md 第 4 节
+------------------------------------------------------------------------------------------------------------------------
+合计 27 项，PASS 27 项，FAIL 0 项

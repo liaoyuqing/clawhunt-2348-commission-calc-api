@@ -1,0 +1,235 @@
+[
+  {
+    "id": 1,
+    "title": "线索来源命中专属规则（referral）",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-15",
+      "deal_type": "new_sign",
+      "membership_level": "gold",
+      "space_type": "office",
+      "lease_months": 12,
+      "lead_source": "referral",
+      "discount_bp": 500,
+      "payment_cents": 1000000,
+      "excluded_cents": 100000,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 0,
+      "assist_count": 1
+    },
+    "hand_calculation": [
+      "base = 1000000 - 100000 = 900000",
+      "discounted = 900000 * (10000-500) // 10000 = 855000",
+      "gross = 855000 * 1000 // 10000 = 85500  (命中 referral 专属规则 rate_bp=1000)",
+      "principal = 85500 * 9000 // 10000 = 76950",
+      "assist_pool = 85500 * 500 // 10000 = 4275 -> assist_count=1 全给协助业务员1",
+      "platform = 85500 * 500 // 10000 = 4275 (非人员份额，不计入人员合计)",
+      "total(人员) = 76950 + 4275 = 81225"
+    ],
+    "expected": {
+      "matched_rule_rate_bp": 1000,
+      "commission_gross_cents": 85500,
+      "allocations": [
+        {
+          "role": "principal",
+          "amount_cents": 76950
+        },
+        {
+          "role": "assist",
+          "amount_cents": 4275
+        },
+        {
+          "role": "platform",
+          "amount_cents": 4275
+        }
+      ],
+      "total_cents": 81225
+    }
+  },
+  {
+    "id": 2,
+    "title": "通用规则 + 两名协助业务员平分协助池",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-20",
+      "deal_type": "new_sign",
+      "membership_level": "gold",
+      "space_type": "office",
+      "lease_months": 24,
+      "lead_source": "online",
+      "discount_bp": 1000,
+      "payment_cents": 2000000,
+      "excluded_cents": 200000,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 0,
+      "assist_count": 2
+    },
+    "hand_calculation": [
+      "base = 2000000 - 200000 = 1800000",
+      "discounted = 1800000 * (10000-1000) // 10000 = 1620000",
+      "gross = 1620000 * 800 // 10000 = 129600  (lead_source=online 不命中 referral 专属规则，走通用规则 rate_bp=800)",
+      "principal = 129600 * 7000 // 10000 = 90720",
+      "assist_pool = 129600 * 2000 // 10000 = 25920 -> assist_count=2 平分 = 12960 + 12960",
+      "platform = 129600 * 1000 // 10000 = 12960 (非人员份额)",
+      "total(人员) = 90720 + 25920 = 116640"
+    ],
+    "expected": {
+      "matched_rule_rate_bp": 800,
+      "commission_gross_cents": 129600,
+      "allocations": [
+        {
+          "role": "principal",
+          "amount_cents": 90720
+        },
+        {
+          "role": "assist",
+          "amount_cents": 12960
+        },
+        {
+          "role": "assist",
+          "amount_cents": 12960
+        },
+        {
+          "role": "platform",
+          "amount_cents": 12960
+        }
+      ],
+      "total_cents": 116640
+    }
+  },
+  {
+    "id": 3,
+    "title": "阶梯费率（累计已计提落第二档）+ 固定金额 + 无协助人",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-25",
+      "deal_type": "renewal",
+      "membership_level": "silver",
+      "space_type": "office",
+      "lease_months": 12,
+      "lead_source": "online",
+      "discount_bp": 0,
+      "payment_cents": 5000000,
+      "excluded_cents": 0,
+      "cumulative_before_cents": 20000000,
+      "contract_accrued_cents": 0,
+      "assist_count": 0
+    },
+    "hand_calculation": [
+      "base = 5000000 - 0 = 5000000",
+      "discounted = 5000000 * 10000 // 10000 = 5000000",
+      "tier: 累计已计提 20000000 落在 [10000000, 50000000) 第二档 -> rate_bp = 500",
+      "gross = 5000000 * 500 // 10000 = 250000 + 固定金额 1000 = 251000",
+      "principal 份额 6000bp -> 251000 * 6000 // 10000 = 150600",
+      "assist 份额 3000bp -> 251000 * 3000 // 10000 = 75300；assist_count=0，协助池全额归主业务员 -> 主业务员合计 150600 + 75300 = 225900",
+      "platform 份额 1000bp -> 251000 * 1000 // 10000 = 25100 (非人员份额，不计入人员合计)",
+      "total(人员) = 225900"
+    ],
+    "expected": {
+      "matched_rule_rate_bp": 500,
+      "commission_gross_cents": 251000,
+      "allocations": [
+        {
+          "role": "principal",
+          "amount_cents": 225900
+        },
+        {
+          "role": "platform",
+          "amount_cents": 25100
+        }
+      ],
+      "total_cents": 225900
+    }
+  },
+  {
+    "id": 4,
+    "title": "合同封顶截断（下限未触发、上限未触发）",
+    "role": "sales_rep",
+    "request": {
+      "signed_date": "2026-06-28",
+      "deal_type": "expansion",
+      "membership_level": "bronze",
+      "space_type": "meeting",
+      "lease_months": 6,
+      "lead_source": "online",
+      "discount_bp": 0,
+      "payment_cents": 10000000,
+      "excluded_cents": 0,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 70000,
+      "assist_count": 1
+    },
+    "hand_calculation": [
+      "base = 10000000 - 0 = 10000000",
+      "discounted = 10000000 * 10000 // 10000 = 10000000",
+      "gross = 10000000 * 1000 // 10000 = 1000000",
+      "contract_cap: 上限 80000，已计提 70000，剩余额度 10000 < 1000000 -> 截断为 10000",
+      "下限 5000 未触发（10000 >= 5000）；上限 50000 未触发（10000 <= 50000）",
+      "principal = 10000 * 8000 // 10000 = 8000",
+      "assist_pool = 10000 * 1000 // 10000 = 1000 -> assist_count=1 给协助业务员1",
+      "platform = 10000 * 1000 // 10000 = 1000 (非人员份额)",
+      "total(人员) = 8000 + 1000 = 9000"
+    ],
+    "expected": {
+      "matched_rule_rate_bp": 1000,
+      "commission_gross_cents": 10000,
+      "allocations": [
+        {
+          "role": "principal",
+          "amount_cents": 8000
+        },
+        {
+          "role": "assist",
+          "amount_cents": 1000
+        },
+        {
+          "role": "platform",
+          "amount_cents": 1000
+        }
+      ],
+      "total_cents": 9000
+    }
+  },
+  {
+    "id": 5,
+    "title": "规则编辑者试算草稿版本（草稿规则行费率 2000bp）",
+    "role": "rule_editor",
+    "request": {
+      "signed_date": "2026-06-30",
+      "deal_type": "new_sign",
+      "membership_level": "gold",
+      "space_type": "office",
+      "lease_months": 12,
+      "lead_source": "referral",
+      "discount_bp": 0,
+      "payment_cents": 1000000,
+      "excluded_cents": 0,
+      "cumulative_before_cents": 0,
+      "contract_accrued_cents": 0,
+      "assist_count": 0
+    },
+    "hand_calculation": [
+      "base = 1000000 - 0 = 1000000",
+      "discounted = 1000000 * 10000 // 10000 = 1000000",
+      "gross = 1000000 * 2000 // 10000 = 200000  (草稿版本规则行 rate_bp=2000)",
+      "principal = 200000 * 10000 // 10000 = 200000",
+      "无 assist 规则行（assist_count=0 亦无协助池）",
+      "total(人员) = 200000"
+    ],
+    "expected": {
+      "matched_rule_rate_bp": 2000,
+      "commission_gross_cents": 200000,
+      "allocations": [
+        {
+          "role": "principal",
+          "amount_cents": 200000
+        },
+        {
+          "role": "platform",
+          "amount_cents": 0
+        }
+      ],
+      "total_cents": 200000
+    }
+  }
+]
