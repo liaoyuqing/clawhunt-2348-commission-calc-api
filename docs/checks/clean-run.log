@@ -102,3 +102,152 @@ AC3 | 样例 5 每人金额           | [["principal", 200000], ["platform", 0]]
 合计 27 项，PASS 27 项，FAIL 0 项
 
 [exit=0]
+
+================================================================================
+Windows PowerShell 5.1 一键入口复跑（返修项：PS 5.1 解析失败已修复）
+--------------------------------------------------------------------------------
+环境：Windows PowerShell 5.1.26100.9818（Win10/11 默认 shell）
+入口：powershell.exe -NoProfile -ExecutionPolicy Bypass -File run-checks.ps1
+来源：仓库匿名下载的 tar 包解包（codeload.github.com/.../tar.gz/refs/heads/main），
+      run-checks.ps1 为 UTF-8 with BOM + CRLF（首字节 EF BB BF，95 处 CRLF，0 处裸 LF）
+数据库：全新空库 clawhunt2348_ps51b（PostgreSQL 16.16，经本机隧道 15433）
+================================================================================
+== 1/5 创建虚拟环境 ==
+== 2/5 安装依赖 ==
+== 3/5 执行数据库迁移 ==
+== 4/5 跑测试 ==
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.3.4, pluggy-1.7.0 -- <路径>
+cachedir: .pytest_cache
+rootdir: <路径>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-0.25.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collecting ... collected 23 items
+
+tests/test_ac1_no_write.py::test_ac1_100_calls_do_not_change_comm_calc_record_rows PASSED [  4%]
+tests/test_ac1_no_write.py::test_ac1_no_new_rows_in_any_table PASSED     [  8%]
+tests/test_ac1_no_write.py::test_ac1_transaction_is_read_only_at_database_level PASSED [ 13%]
+tests/test_ac2_draft_forbidden.py::test_ac2_sales_rep_draft_version_returns_403 PASSED [ 17%]
+tests/test_ac2_draft_forbidden.py::test_ac2_sales_rep_draft_with_other_bad_params_still_403 PASSED [ 21%]
+tests/test_ac2_draft_forbidden.py::test_ac2_sales_rep_can_simulate_active_version PASSED [ 26%]
+tests/test_ac2_draft_forbidden.py::test_ac2_rule_editor_can_simulate_draft_version PASSED [ 30%]
+tests/test_ac3_readme_samples.py::test_ac3_samples_file_has_exactly_five_samples PASSED [ 34%]
+tests/test_ac3_readme_samples.py::test_ac3_readme_documents_all_five_samples PASSED [ 39%]
+tests/test_ac3_readme_samples.py::test_ac3_response_matches_hand_calculation PASSED [ 43%]
+tests/test_rate_limit.py::test_rate_limit_blocks_61st_call_in_same_minute PASSED [ 47%]
+tests/test_rate_limit.py::test_rate_limit_is_per_user PASSED             [ 52%]
+tests/test_validation_and_edges.py::test_amount_upper_boundary_accepted PASSED [ 56%]
+tests/test_validation_and_edges.py::test_amount_above_upper_boundary_rejected PASSED [ 60%]
+tests/test_validation_and_edges.py::test_negative_amount_rejected PASSED [ 65%]
+tests/test_validation_and_edges.py::test_discount_boundaries PASSED      [ 69%]
+tests/test_validation_and_edges.py::test_assist_count_boundaries PASSED  [ 73%]
+tests/test_validation_and_edges.py::test_excluded_cents_greater_than_payment_is_rejected PASSED [ 78%]
+tests/test_validation_and_edges.py::test_unknown_field_rejected PASSED   [ 82%]
+tests/test_validation_and_edges.py::test_missing_identity_returns_401 PASSED [ 86%]
+tests/test_validation_and_edges.py::test_version_not_found_returns_404 PASSED [ 91%]
+tests/test_validation_and_edges.py::test_no_matching_rule_returns_422 PASSED [ 95%]
+tests/test_validation_and_edges.py::test_no_active_version_for_date_returns_404 PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  <路径> DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 23 passed, 1 warning in 129.29s (0:02:09) ==================
+== 5/5 生成验收状态表 ==
+AC | 状态项 | 期望值 | 实测值 | 状态 | 证据文件
+------------------------------------------------------------------------------------------------------------------------
+AC1 | 连续调用 100 次全部成功      | 200 x 100 | 200 x 100 | PASS | docs/checks/pytest.log
+AC1 | comm_calc_record 行数 | 0 | 0 | PASS | docs/checks/ac-states.log
+AC1 | 试算不产生任何记录           | 0 行 | 0 行 | PASS | docs/checks/ac-states.log
+AC2 | 业务员试算草稿版本 HTTP 状态   | 403 | 403 | PASS | docs/checks/pytest.log
+AC2 | 业务员试算草稿版本错误码        | DRAFT_VERSION_FORBIDDEN | DRAFT_VERSION_FORBIDDEN | PASS | docs/checks/ac-states.log
+AC2 | 业务员试算已生效版本（反向对照）    | 200 | 200 | PASS | docs/checks/pytest.log
+AC2 | 规则编辑者试算草稿版本（反向对照）   | 200 | 200 | PASS | docs/checks/pytest.log
+AC3 | 样例 1 命中费率(bp)       | 1000 | 1000 | PASS | README.md 第 4 节
+AC3 | 样例 1 毛提成(分)         | 85500 | 85500 | PASS | README.md 第 4 节
+AC3 | 样例 1 人员合计(分)        | 81225 | 81225 | PASS | README.md 第 4 节
+AC3 | 样例 1 每人金额           | [["principal", 76950], ["assist", 4275], ["platform", 4275]] | [["principal", 76950], ["assist", 4275], ["platform", 4275]] | PASS | README.md 第 4 节
+AC3 | 样例 2 命中费率(bp)       | 800 | 800 | PASS | README.md 第 4 节
+AC3 | 样例 2 毛提成(分)         | 129600 | 129600 | PASS | README.md 第 4 节
+AC3 | 样例 2 人员合计(分)        | 116640 | 116640 | PASS | README.md 第 4 节
+AC3 | 样例 2 每人金额           | [["principal", 90720], ["assist", 12960], ["assist", 12960], ["platform", 12960]] | [["principal", 90720], ["assist", 12960], ["assist", 12960], ["platform", 12960]] | PASS | README.md 第 4 节
+AC3 | 样例 3 命中费率(bp)       | 500 | 500 | PASS | README.md 第 4 节
+AC3 | 样例 3 毛提成(分)         | 251000 | 251000 | PASS | README.md 第 4 节
+AC3 | 样例 3 人员合计(分)        | 225900 | 225900 | PASS | README.md 第 4 节
+AC3 | 样例 3 每人金额           | [["principal", 225900], ["platform", 25100]] | [["principal", 225900], ["platform", 25100]] | PASS | README.md 第 4 节
+AC3 | 样例 4 命中费率(bp)       | 1000 | 1000 | PASS | README.md 第 4 节
+AC3 | 样例 4 毛提成(分)         | 10000 | 10000 | PASS | README.md 第 4 节
+AC3 | 样例 4 人员合计(分)        | 9000 | 9000 | PASS | README.md 第 4 节
+AC3 | 样例 4 每人金额           | [["principal", 8000], ["assist", 1000], ["platform", 1000]] | [["principal", 8000], ["assist", 1000], ["platform", 1000]] | PASS | README.md 第 4 节
+AC3 | 样例 5 命中费率(bp)       | 2000 | 2000 | PASS | README.md 第 4 节
+AC3 | 样例 5 毛提成(分)         | 200000 | 200000 | PASS | README.md 第 4 节
+AC3 | 样例 5 人员合计(分)        | 200000 | 200000 | PASS | README.md 第 4 节
+AC3 | 样例 5 每人金额           | [["principal", 200000], ["platform", 0]] | [["principal", 200000], ["platform", 0]] | PASS | README.md 第 4 节
+------------------------------------------------------------------------------------------------------------------------
+合计 27 项，PASS 27 项，FAIL 0 项
+== 6/6 脱敏日志中的本机路径 ==
+无需脱敏: docs\checks\pytest.log
+无需脱敏: docs\checks\ac-states.log
+全部通过。
+Using CPython 3.11.16
+Creating virtual environment with seed packages at: .venv
+ + packaging==26.4
+ + pip==26.3
+ + setuptools==84.2.1
+ + wheel==0.48.0
+Activate with: .venv\Scripts\activate
+Resolved 33 packages in 587ms
+Installed 32 packages in 929ms
+ + alembic==1.14.0
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + certifi==2026.11.20
+ + click==8.5.1
+ + colorama==0.4.6
+ + fastapi==0.115.6
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httptools==0.9.0
+ + httpx==0.28.1
+ + idna==3.21
+ + iniconfig==2.3.1
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + pluggy==1.7.0
+ + psycopg==3.2.3
+ + psycopg-binary==3.2.3
+ + pydantic==2.10.4
+ + pydantic-core==2.27.2
+ + pytest==8.3.4
+ + pytest-asyncio==0.25.0
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.4
+ + redis==5.2.1
+ + sqlalchemy==2.0.36
+ + starlette==0.41.3
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + uvicorn==0.34.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261208_0010, commission tables
+python.exe : <路径>
+ckages\pytest_asyncio\plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_s
+cope" is unset.
+At <路径> char:13
++             & $Exe @ExeArgs 2>&1 | Tee-Object -FilePath $LogPath
++             ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<路径> is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asy
+ncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explic
+itly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module",
+ "package", "session"
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
