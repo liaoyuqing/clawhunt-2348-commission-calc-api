@@ -654,6 +654,26 @@ total(人员) = 200000
 
 ---
 
+## 5. 安全控制（启动自检，fail-closed）
+
+`Settings.validate_for_startup()` 在 `create_app()` 的第一行执行，任何一条不满足都抛
+`ConfigError` 让进程起不来，不允许带病上线：
+
+| 风险 | 控制 | 不满足时 |
+| --- | --- | --- |
+| 客户端自带 `x-iam-roles` 自称管理员 | 身份桩 `header-mock` 默认关闭，需显式 `COMMISSION_ALLOW_INSECURE_HEADER_IAM=1` | 启动失败 |
+| 身份桩被带进生产 | `header-mock` 只允许 `COMMISSION_DEPLOYMENT_MODE=single` | 启动失败 |
+| 生产未接真实 IAM | `iam_mode=external`（默认）必须配置 `COMMISSION_IAM_INTROSPECT_URL` | 启动失败 |
+| 多实例下限流被放大成 N×60 | `deployment_mode=multi` 必须配置 `COMMISSION_REDIS_URL`；`build_limiter()` 在多实例下拒绝退回进程内窗口 | 启动失败 |
+
+`iam_mode` 默认是 `external` 而不是身份桩：不显式选择测试桩，就必须接 S2-IAM。
+`ExternalIamResolver` 是 S2-IAM 的对接点，构造即抛错（避免"看起来能跑、实际没校验"），
+接入时按该类注释实现令牌内省即可，接口层与试算逻辑不用改。
+
+对应负向用例：`tests/test_security_controls.py`（10 个，全部通过）。
+
+---
+
 ## 5. 实测结果
 
 在真实 PostgreSQL 16 上跑完整套用例，全部通过：

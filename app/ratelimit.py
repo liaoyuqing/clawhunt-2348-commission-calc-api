@@ -79,15 +79,33 @@ class RedisRateLimiter:
 
 
 def build_limiter(settings):
+    """按部署模式构建限流器。
+
+    多实例部署（COMMISSION_DEPLOYMENT_MODE=multi）必须走 Redis：各实例的进程内窗口
+    互不可见，N 个实例等于把「每分钟 60 次」放大成 N x 60，构成可被利用的绕过。
+    因此多实例下 Redis 不可用一律抛错拒绝启动，绝不静默退回进程内实现。
+    单实例部署才允许进程内窗口；配置了 Redis 时仍优先用 Redis。
+    """
+    from .config import DEPLOY_MULTI, ConfigError
+
+    limit = settings.rate_limit_per_minute
+    window = settings.rate_limit_window_seconds
+
     if settings.redis_url:
         try:
-            return RedisRateLimiter(
-                settings.redis_url,
-                settings.rate_limit_per_minute,
-                settings.rate_limit_window_seconds,
-            )
-        except Exception:  # pragma: no cover - Redis 不可用时退回进程内实现
-            pass
-    return InMemoryRateLimiter(
-        settings.rate_limit_per_minute, settings.rate_limit_window_seconds
-    )
+            return RedisRateLimiter(settings.redis_url, limit, window)
+        except Exception as exc:
+            if settings.deployment_mode == DEPLOY_MULTI:
+                raise ConfigError(
+                    "多实例部署要求 Redis 限流后端可用，但连接 COMMISSION_REDIS_URL "
+                    f"失败：{exc}"
+                ) from exc
+            print(f"[warn] Redis 限流后端不可用，单实例模式退回进程内窗口：{exc}")
+
+    if settings.deployment_mode == DEPLOY_MULTI:
+        raise ConfigError(
+            "多实例部署必须配置 COMMISSION_REDIS_URL：进程内限流每实例各记一份，"
+            "实际阈值被放大到 实例数 x 每分钟上限。"
+        )
+
+    return InMemoryRateLimiter(limit, window)

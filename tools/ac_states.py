@@ -15,6 +15,13 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
+# 本工具是测试取证脚本。app.main 在模块级按环境变量构建默认 app，生产默认
+# iam_mode=external（fail-closed）；这里显式切到 header-mock 身份桩，
+# 与 tests/conftest.py 的做法一致。必须在 import app.* 之前设置。
+os.environ.setdefault("COMMISSION_IAM_MODE", "header-mock")
+os.environ.setdefault("COMMISSION_ALLOW_INSECURE_HEADER_IAM", "1")
+os.environ.setdefault("COMMISSION_DEPLOYMENT_MODE", "single")
+
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.config import Settings  # noqa: E402
@@ -49,7 +56,14 @@ def main() -> int:
         return 2
 
     db = Database(url)
-    settings = Settings(database_url=url, rate_limit_per_minute=1000000)
+    # 本工具是测试取证脚本：显式启用 header-mock 身份桩（生产默认 external）。
+    settings = Settings(
+        database_url=url,
+        rate_limit_per_minute=1000000,
+        iam_mode="header-mock",
+        allow_insecure_header_iam=True,
+        deployment_mode="single",
+    )
     app = create_app(settings=settings, database=db)
     ids = seed_rules(db)
 

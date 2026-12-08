@@ -32,6 +32,9 @@ from .schemas import SimulateRequest, SimulateResponse
 
 def create_app(settings: Settings | None = None, database: Database | None = None) -> FastAPI:
     settings = settings or Settings()
+    # 启动自检必须先于任何组件构建：配置不满足安全前置条件就让进程起不来，
+    # 避免带着「身份可被自称」或「限流可被实例数放大」的状态对外服务。
+    settings.validate_for_startup()
     db = database or Database(settings.require_database_url())
     iam_resolver = build_resolver(settings)
     limiter = build_limiter(settings)
